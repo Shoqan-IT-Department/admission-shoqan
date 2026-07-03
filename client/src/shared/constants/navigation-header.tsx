@@ -3,11 +3,11 @@ import { PATHS } from "@/config/paths";
 export const NAVIGATION_HEADER = [
   {
     label: "choice",
-    pathname: PATHS.CHOICE,
+    pathname: PATHS.ADMISSION,
   },
   {
     label: "commision",
-    pathname: PATHS.COMISSION,
+    pathname: PATHS.CONTACTS,
   },
   {
     label: "education-programs",

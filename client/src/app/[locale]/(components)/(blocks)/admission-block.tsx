@@ -31,13 +31,13 @@ export function AdmissionBlock() {
 
   if (isLoading || isError)
     return (
-        <div className="flex justify-center items-center">
-          {isLoading ? <SkeletonLoad /> : <p>Что-то пошло не так</p>}
-        </div>
+      <div className="flex justify-center items-center">
+        {isLoading ? <SkeletonLoad /> : <p>Что-то пошло не так</p>}
+      </div>
     );
 
   return (
-    <div className="my-15">
+    <div id="admission" className="my-15">
       <section>
         <Link href={PATHS.EDU_PROGRAMS}>
           <div className="flex items-end justify-between gap-6 my-6">
