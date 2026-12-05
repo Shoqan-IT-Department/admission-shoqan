@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=skip=InvalidDefaultArgInFrom
 
-ARG NODE_VERSION
+ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-trixie-slim AS build
 
 WORKDIR /app

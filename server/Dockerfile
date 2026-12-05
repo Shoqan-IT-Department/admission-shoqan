@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=skip=InvalidDefaultArgInFrom
 
-ARG NODE_VERSION
+ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-trixie-slim AS build
 
 WORKDIR /app
@@ -21,8 +21,6 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/public ./public
-# Strapi's start command validates tsconfig include patterns; keep sources for the runtime copy.
-COPY --from=build --chown=node:node /app/src ./src
 COPY tsconfig.json ./
 COPY --chmod=755 bin/entrypoint.sh /app/bin/entrypoint.sh
 RUN mkdir -p public/uploads && chown node:node /app && chown -R node:node public
