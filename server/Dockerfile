@@ -1,30 +1,30 @@
-# Creating multi-stage build for production
-FROM node:22-alpine AS build
-RUN apk update && apk add --no-cache build-base gcc autoconf automake zlib-dev libpng-dev vips-dev git > /dev/null 2>&1
-ARG NODE_ENV=production
-ENV NODE_ENV=${NODE_ENV}
+# syntax=docker/dockerfile:1
+# check=skip=InvalidDefaultArgInFrom
 
-WORKDIR /opt/
+ARG NODE_VERSION=22
+FROM node:${NODE_VERSION}-trixie-slim AS build
+
+WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm install -g node-gyp
-RUN npm config set fetch-retry-maxtimeout 600000 -g && npm install --only=production
-ENV PATH=/opt/node_modules/.bin:$PATH
-WORKDIR /opt/app
+RUN npm ci
 COPY . .
 RUN npm run build
 
-# Creating final production image
-FROM node:22-alpine
-RUN apk add --no-cache vips-dev
-ARG NODE_ENV=production
-ENV NODE_ENV=${NODE_ENV}
-WORKDIR /opt/
-COPY --from=build /opt/node_modules ./node_modules
-WORKDIR /opt/app
-COPY --from=build /opt/app ./
-ENV PATH=/opt/node_modules/.bin:$PATH
+FROM node:${NODE_VERSION}-trixie-slim AS runtime
 
-RUN chown -R node:node /opt/app
-USER node
+WORKDIR /app
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=1337
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=build --chown=node:node /app/dist ./dist
+COPY --from=build --chown=node:node /app/public ./public
+COPY tsconfig.json ./
+COPY --chmod=755 bin/entrypoint.sh /app/bin/entrypoint.sh
+RUN mkdir -p public/uploads && chown node:node /app && chown -R node:node public
+
+USER 1000:1000
 EXPOSE 1337
-CMD ["npm", "run", "start"]
+ENTRYPOINT ["/app/bin/entrypoint.sh"]

@@ -1,15 +1,12 @@
 "use client";
 
-import MuxVideo from "@mux/mux-video-react";
 import { useState } from "react";
-import { SyncLoader } from "react-spinners";
+
+const VIDEO_SRC = "/uploads/shoqan.mp4";
+const VIDEO_POSTER = "/uploads/shoqan-poster.jpg";
 
 export default function VideoComponent() {
   const [loading, setLoading] = useState(true);
-
-  if (!setLoading) {
-    return <SyncLoader color="#1470B9FF" />;
-  }
 
   return (
     <div className="relative w-full overflow-hidden aspect-video">
@@ -18,12 +15,14 @@ export default function VideoComponent() {
           <div className="w-10 h-10 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin" />
         </div>
       )}
-      <MuxVideo
-        playbackId="ffaSBQyb7MCcZTW81zVDt7fCsEeBJzUW3fO8YApLrC8"
+      <video
+        src={VIDEO_SRC}
+        poster={VIDEO_POSTER}
         autoPlay
         controls
         muted
         loop
+        playsInline
         style={{
           width: "100%",
           opacity: loading ? 0 : 1,

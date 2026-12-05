@@ -24,7 +24,7 @@ services:
       - STRAPI_LOG_LEVEL=debug
       - DEBUG=strapi:*
     volumes:
-      - ./server/public/uploads:/opt/app/public/uploads
+      - ./server/public/uploads:/app/public/uploads
     ports:
       - "1337:1337"
     extra_hosts:

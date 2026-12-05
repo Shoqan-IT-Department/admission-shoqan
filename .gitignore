@@ -5,3 +5,12 @@
 
 .package-lock.json
 .package.json
+
+# Local env files carrying live credentials
+client/example.env.locale
+
+# Local database dumps (contain password hashes and site data)
+backup-*.sql
+
+# AI
+.commandcode

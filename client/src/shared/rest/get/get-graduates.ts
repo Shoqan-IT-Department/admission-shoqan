@@ -9,5 +9,3 @@ export async function getGraduates(locale: string) {
   );
   return res.data.data;
 }
-
-
