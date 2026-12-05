@@ -12,3 +12,5 @@ client/example.env.locale
 # Local database dumps (contain password hashes and site data)
 backup-*.sql
 
+# AI
+.commandcode
